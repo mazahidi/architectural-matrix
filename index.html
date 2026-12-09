@@ -1,62 +1,291 @@
-<!-- ... existing code ... -->
-            <p class="text-base sm:text-lg text-[var(--muted-color)] max-w-2xl leading-relaxed">
-              A punchy 8-sheet studio audit of your structural delusions, planning excuses, and black COS turtleneck dependency. Eight quick choices, zero waffle, one of 16 architectural diagnoses.
+<!DOCTYPE html>
+<html lang="en-GB" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE ARCHITECTURAL MATRIX - Studio Typology Assessment</title>
+  <!-- Google Fonts: Inter, Space Grotesk, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure Tailwind theme tokens and class-based dark mode for Blueprint view
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
+          },
+          colors: {
+            vermilion: '#D94E1F',
+            cyanline: '#38BDF8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* CSS custom properties switching smoothly between Drafting Paper and Blueprint */
+    :root {
+      --bg-color: #F7F6F2;
+      --card-bg: #FFFFFF;
+      --subtle-bg: #EFECE6;
+      --ink-color: #18181B;
+      --muted-color: #5E5C56;
+      --border-color: #D6D3CB;
+      --grid-minor: rgba(24, 24, 27, 0.045);
+      --grid-major: rgba(24, 24, 27, 0.09);
+      --accent-color: #D94E1F;
+    }
+
+    html.dark {
+      --bg-color: #0B1320;
+      --card-bg: #111D30;
+      --subtle-bg: #172740;
+      --ink-color: #F1F5F9;
+      --muted-color: #94A3B8;
+      --border-color: #263C5E;
+      --grid-minor: rgba(56, 189, 248, 0.06);
+      --grid-major: rgba(56, 189, 248, 0.13);
+      --accent-color: #38BDF8;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--ink-color);
+      background-image:
+        linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+      background-position: -1px -1px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Drafting registration crosshairs on panels */
+    .drafting-box {
+      position: relative;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .drafting-box::before,
+    .drafting-box::after {
+      content: '+';
+      position: absolute;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      line-height: 1;
+      color: var(--muted-color);
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .drafting-box::before {
+      top: -6px;
+      left: -4px;
+    }
+
+    .drafting-box::after {
+      bottom: -6px;
+      right: -4px;
+    }
+
+    /* Scale-ruler ticks across the 8-question progress bar */
+    .scale-ruler-8 {
+      background-image: repeating-linear-gradient(
+        to right,
+        var(--border-color) 0px,
+        var(--border-color) 1px,
+        transparent 1px,
+        transparent 12.5%
+      );
+    }
+
+    @keyframes sheetSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-sheet {
+      animation: sheetSlideUp 0.28s ease-out forwards;
+    }
+
+    @keyframes stampDrop {
+      0% {
+        opacity: 0;
+        transform: scale(1.25) rotate(-5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-2deg);
+      }
+    }
+
+    .animate-stamp {
+      animation: stampDrop 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border-color)] bg-[var(--bg-color)]/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button type="button" id="btn-brand-home" class="flex items-center gap-3 text-left group focus:outline-none cursor-pointer">
+        <div class="w-9 h-9 rounded border border-[var(--border-color)] bg-[var(--card-bg)] flex items-center justify-center group-hover:border-[#D94E1F] dark:group-hover:border-[#38BDF8] transition-colors">
+          <svg class="w-5 h-5 text-[#D94E1F] dark:text-[#38BDF8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="3" width="18" height="18" rx="1" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="12" y1="3" x2="12" y2="21" />
+            <circle cx="12" cy="12" r="4.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold tracking-tight text-sm sm:text-base uppercase">The Architectural Matrix</span>
+            <span class="hidden sm:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded border border-[var(--border-color)] text-[var(--muted-color)]">UK-8Q</span>
+          </div>
+          <p class="font-mono text-[10px] text-[var(--muted-color)] tracking-wider uppercase">British Studio Typology Index</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="btn-open-matrix" class="px-3 py-2 rounded text-xs font-mono uppercase tracking-wider border border-[var(--border-color)] bg-[var(--card-bg)] hover:border-[#D94E1F] dark:hover:border-[#38BDF8] transition-colors flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+          <span class="hidden sm:inline">16-Archetype</span> Matrix
+        </button>
+
+        <button type="button" id="btn-theme-toggle" class="px-3 py-2 rounded text-xs font-mono uppercase tracking-wider border border-[var(--border-color)] bg-[var(--card-bg)] hover:border-[#D94E1F] dark:hover:border-[#38BDF8] transition-colors flex items-center gap-1.5 cursor-pointer">
+          <span id="theme-dot" class="w-2 h-2 rounded-full bg-[#D94E1F] dark:bg-[#38BDF8]"></span>
+          <span id="theme-label">Blueprint</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-10">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: LANDING SCREEN                     -->
+    <!-- ========================================== -->
+    <section id="view-landing" class="space-y-7 animate-sheet">
+      <div class="drafting-box rounded-lg p-6 sm:p-10 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded border border-[var(--border-color)] bg-[var(--subtle-bg)] font-mono text-xs text-[var(--muted-color)]">
+              <span class="w-2 h-2 rounded-full bg-[#D94E1F] dark:bg-[#38BDF8]"></span>
+              <span>SHEET A-001 - 8-QUESTION RIBA STUDIO EGO AUDIT</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
+              What Kind of <span class="text-[#D94E1F] dark:text-[#38BDF8]">Architect</span> Are You?
+            </h1>
+
+            <p class="text-sm sm:text-base text-[var(--muted-color)] max-w-2xl leading-relaxed">
+              Eight quick British studio dilemmas - multiple choice and Yes/No - that map your design instincts across four axes to diagnose one of 16 architectural personalities. Built for fast mobile play, studio crits, and group-chat bragging rights.
             </p>
 
-            <div class="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
-<!-- ... existing code ... -->
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button type="button" id="btn-start-quiz" class="px-6 py-3.5 rounded-md font-mono text-xs sm:text-sm font-bold uppercase tracking-wider bg-[#D94E1F] hover:bg-[#b83f16] text-white dark:bg-[#38BDF8] dark:hover:bg-[#0ea5e9] dark:text-slate-950 transition-colors flex items-center gap-2 cursor-pointer">
+                <span>Start 8-Question Crit</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+
+              <button type="button" id="btn-browse-16" class="px-5 py-3.5 rounded-md font-mono text-xs sm:text-sm uppercase tracking-wider border border-[var(--border-color)] bg-[var(--subtle-bg)] hover:border-[#D94E1F] dark:hover:border-[#38BDF8] transition-colors cursor-pointer">
+                Browse All 16 Types
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 border border-[var(--border-color)] rounded-md bg-[var(--subtle-bg)]/60 p-5 font-mono text-xs space-y-3.5">
+            <div class="flex justify-between items-center border-b border-[var(--border-color)] pb-2">
+              <span class="font-bold uppercase tracking-wider">DWG. SPECIFICATION</span>
+              <span class="text-[var(--muted-color)]">QS BUDGET: TIGHT</span>
+            </div>
+            <div class="space-y-2.5">
+              <div>
+                <div class="text-[10px] text-[var(--muted-color)]">AXIS I - SCULPTURE vs. LOOS</div>
+                <div class="font-bold flex justify-between"><span>[F] FORM</span><span class="text-[var(--muted-color)]">vs</span><span>[U] FUNCTION</span></div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[var(--muted-color)]">AXIS II - TECTONIC MASS vs. GLASS</div>
+                <div class="font-bold flex justify-between"><span>[R] RAW</span><span class="text-[var(--muted-color)]">vs</span><span>[E] ETHEREAL</span></div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[var(--muted-color)]">AXIS III - SKYLINE vs. STREET</div>
+                <div class="font-bold flex justify-between"><span>[M] MONUMENTAL</span><span class="text-[var(--muted-color)]">vs</span><span>[C] CONTEXTUAL</span></div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[var(--muted-color)]">AXIS IV - TRADITION vs. CODE</div>
+                <div class="font-bold flex justify-between"><span>[H] HERITAGE</span><span class="text-[var(--muted-color)]">vs</span><span>[A] AVANT-GARDE</span></div>
+              </div>
+            </div>
             <div class="pt-2 border-t border-[var(--border-color)] flex justify-between text-[10px] text-[var(--muted-color)]">
-              <span>SHEETS: 08</span>
-              <span>SNAGGING: ENDLESS</span>
+              <span>SHEETS: 8 (2/AXIS)</span>
+              <span>OUTCOMES: 16</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 4 Axes Overview Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="drafting-box rounded-md p-5 space-y-2">
-          <div class="font-mono text-xs text-[#D94E1F] dark:text-[#38BDF8] font-bold">01 // FORM vs. FUNCTION</div>
-          <h3 class="font-display font-bold text-base">Sculptural Drama vs. WCs</h3>
-          <p class="text-xs text-[var(--muted-color)] leading-relaxed">
-            Gravity-defying concrete drama first, or remembering humans need loos and fire escapes.
-          </p>
+        <div class="drafting-box rounded-md p-4 space-y-1.5">
+          <div class="font-mono text-xs text-[#D94E1F] dark:text-[#38BDF8] font-bold">01 - FORM vs. FUNCTION</div>
+          <h3 class="font-display font-bold text-sm">Cantilevers vs. Part M</h3>
+          <p class="text-xs text-[var(--muted-color)]">Dramatic silhouettes first, or accessible WCs and sensible stairs first?</p>
         </div>
-        <div class="drafting-box rounded-md p-5 space-y-2">
-          <div class="font-mono text-xs text-[#D94E1F] dark:text-[#38BDF8] font-bold">02 // RAW vs. ETHEREAL</div>
-          <h3 class="font-display font-bold text-base">Bunker Mass vs. Glass</h3>
-          <p class="text-xs text-[var(--muted-color)] leading-relaxed">
-            Shuttered concrete and Corten rust, or frameless glass with nowhere to hide a toaster.
-          </p>
+        <div class="drafting-box rounded-md p-4 space-y-1.5">
+          <div class="font-mono text-xs text-[#D94E1F] dark:text-[#38BDF8] font-bold">02 - RAW vs. ETHEREAL</div>
+          <h3 class="font-display font-bold text-sm">Concrete vs. Low-Iron Glass</h3>
+          <p class="text-xs text-[var(--muted-color)]">Heavy shuttered concrete and larch, or crisp frameless glazing and light?</p>
         </div>
-        <div class="drafting-box rounded-md p-5 space-y-2">
-          <div class="font-mono text-xs text-[#D94E1F] dark:text-[#38BDF8] font-bold">03 // MONUMENTAL vs. CONTEXTUAL</div>
-          <h3 class="font-display font-bold text-base">Skyline Ego vs. Neighbour</h3>
-          <p class="text-xs text-[var(--muted-color)] leading-relaxed">
-            Dominating the skyline like a mothership, or keeping the Conservation Officer calm.
-          </p>
+        <div class="drafting-box rounded-md p-4 space-y-1.5">
+          <div class="font-mono text-xs text-[#D94E1F] dark:text-[#38BDF8] font-bold">03 - MONUMENTAL vs. CONTEXTUAL</div>
+          <h3 class="font-display font-bold text-sm">Landmarks vs. Mews Streets</h3>
+          <p class="text-xs text-[var(--muted-color)]">Bold civic silhouettes, or quiet street-level harmony with neighbours?</p>
         </div>
-        <div class="drafting-box rounded-md p-5 space-y-2">
-          <div class="font-mono text-xs text-[#D94E1F] dark:text-[#38BDF8] font-bold">04 // HERITAGE vs. AVANT-GARDE</div>
-          <h3 class="font-display font-bold text-base">Brick Craft vs. Robots</h3>
-          <p class="text-xs text-[var(--muted-color)] leading-relaxed">
-            Time-tested lime and brick, or algorithmic blobs and fermented mushroom walls.
-          </p>
+        <div class="drafting-box rounded-md p-4 space-y-1.5">
+          <div class="font-mono text-xs text-[#D94E1F] dark:text-[#38BDF8] font-bold">04 - HERITAGE vs. AVANT-GARDE</div>
+          <h3 class="font-display font-bold text-sm">Joinery vs. Algorithms</h3>
+          <p class="text-xs text-[var(--muted-color)]">Time-tested craft and local stone, or parametric scripts and bio-tech?</p>
         </div>
       </div>
     </section>
 
     <!-- ========================================== -->
-    <!-- VIEW 2: QUIZ SCREEN                        -->
+    <!-- VIEW 2: QUIZ SCREEN (8 QUESTIONS)          -->
     <!-- ========================================== -->
-    <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-6">
-      <!-- Architectural Scale Ruler Progress Header -->
+    <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-5">
       <div class="drafting-box rounded-lg p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
           <div class="flex items-center gap-2">
             <span id="quiz-sheet-code" class="font-bold text-[#D94E1F] dark:text-[#38BDF8]">SHEET 01 / 08</span>
-            <span class="text-[var(--muted-color)]">//</span>
-            <span id="quiz-axis-badge" class="uppercase tracking-wider text-[var(--muted-color)]">AXIS I: FORM vs. FUNCTION</span>
+            <span class="text-[var(--muted-color)]">-</span>
+            <span id="quiz-axis-badge" class="uppercase tracking-wider text-[var(--muted-color)]">AXIS I - FORM vs. FUNCTION</span>
           </div>
           <div class="flex items-center gap-3">
             <span id="quiz-format-badge" class="px-2 py-0.5 rounded bg-[var(--subtle-bg)] border border-[var(--border-color)] text-[10px] uppercase">MULTIPLE CHOICE</span>
@@ -64,541 +293,1277 @@
           </div>
         </div>
 
-        <!-- Scale Ruler Progress Bar -->
-        <div class="relative h-4 w-full rounded-sm border border-[var(--border-color)] bg-[var(--subtle-bg)] overflow-hidden scale-ruler">
+        <div class="relative h-3.5 w-full rounded-sm border border-[var(--border-color)] bg-[var(--subtle-bg)] overflow-hidden scale-ruler-8">
           <div id="quiz-progress-bar" class="h-full bg-[#D94E1F] dark:bg-[#38BDF8] transition-all duration-300 ease-out" style="width: 12.5%;"></div>
         </div>
 
-        <!-- Ruler Graduation Numbers -->
-        <div class="flex justify-between font-mono text-[9px] text-[var(--muted-color)] select-none px-0.5">
+        <div class="flex justify-between font-mono text-[10px] text-[var(--muted-color)] select-none px-0.5">
           <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span>
         </div>
       </div>
 
-      <!-- Question Card Container -->
-<!-- ... existing code ... -->
+      <div id="quiz-card-container" class="drafting-box rounded-lg p-5 sm:p-8 shadow-sm space-y-6 animate-sheet">
+        <div class="space-y-2">
+          <div id="quiz-context-tag" class="font-mono text-xs text-[var(--muted-color)] uppercase tracking-wider">BRIEF SCENARIO 01</div>
+          <h2 id="quiz-question-text" class="font-display text-xl sm:text-2xl font-bold leading-snug">Loading brief...</h2>
+          <p id="quiz-question-sub" class="text-xs sm:text-sm text-[var(--muted-color)] leading-relaxed"></p>
+        </div>
+
+        <div id="quiz-options-container" class="space-y-3"></div>
+
+        <div id="quiz-reaction-banner" class="hidden rounded-md border border-[#D94E1F] dark:border-[#38BDF8] bg-[#D94E1F]/10 dark:bg-[#38BDF8]/15 p-3.5 flex items-start gap-2.5">
+          <span class="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#D94E1F] text-white dark:bg-[#38BDF8] dark:text-slate-950 shrink-0 mt-0.5">JURY NOTE</span>
+          <p id="quiz-reaction-text" class="font-mono text-xs sm:text-sm leading-snug"></p>
+        </div>
+
+        <div class="pt-3 border-t border-[var(--border-color)] flex items-center justify-between">
+          <button type="button" id="btn-prev-question" class="px-4 py-2 rounded font-mono text-xs uppercase tracking-wider border border-[var(--border-color)] hover:border-[#D94E1F] dark:hover:border-[#38BDF8] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer">
+            Previous Sheet
+          </button>
+
+          <button type="button" id="btn-abort-quiz" class="px-3 py-2 rounded font-mono text-xs text-[var(--muted-color)] hover:text-[#D94E1F] dark:hover:text-[#38BDF8] transition-colors cursor-pointer">
+            Back to Brief
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: RESULTS & MATRIX SCREEN            -->
+    <!-- ========================================== -->
+    <section id="view-results" class="hidden space-y-7 animate-sheet">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="font-mono text-xs text-[var(--muted-color)]">
+          FINAL EVALUATION - <span class="text-[var(--ink-color)] font-bold">STUDIO DOSSIER</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btn-top-copy" class="px-4 py-2 rounded font-mono text-xs uppercase tracking-wider border border-[var(--border-color)] bg-[var(--card-bg)] hover:border-[#D94E1F] dark:hover:border-[#38BDF8] transition-colors cursor-pointer">
+            Copy Summary
+          </button>
+          <button type="button" id="btn-retake-quiz" class="px-4 py-2 rounded font-mono text-xs uppercase tracking-wider bg-[#D94E1F] text-white dark:bg-[#38BDF8] dark:text-slate-950 font-bold hover:opacity-90 transition-opacity cursor-pointer">
+            Retake Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Archetype Card + Roast Meter -->
+      <div class="drafting-box rounded-lg p-6 sm:p-9 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <div class="lg:col-span-4 flex flex-col items-center justify-center p-5 rounded-md border border-[var(--border-color)] bg-[var(--subtle-bg)]/70">
+            <div class="w-full flex justify-between font-mono text-[10px] text-[var(--muted-color)] mb-2">
+              <span>FIG 1.0 - EMBLEM</span>
+              <span id="res-code-badge" class="font-bold text-[#D94E1F] dark:text-[#38BDF8]">FRMH</span>
+            </div>
+
+            <div id="res-emblem-container" class="w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center my-1"></div>
+
+            <div class="mt-2 px-3 py-1 border-2 border-[#D94E1F] dark:border-[#38BDF8] text-[#D94E1F] dark:text-[#38BDF8] font-mono text-xs font-bold uppercase tracking-widest animate-stamp select-none">
+              ARB TYPOLOGY VERIFIED
+            </div>
+
+            <!-- Roast Meter inside Emblem Column -->
+            <div class="w-full mt-4 pt-3 border-t border-[var(--border-color)] space-y-1.5 font-mono text-[11px]">
+              <div class="flex justify-between items-center">
+                <span class="text-[var(--muted-color)] uppercase text-[10px]">CRIT ROAST METER</span>
+                <span id="res-roast-badge" class="font-bold text-[#D94E1F] dark:text-[#38BDF8]">82% - SPICY</span>
+              </div>
+              <div class="h-2 w-full rounded-full bg-[var(--card-bg)] border border-[var(--border-color)] overflow-hidden">
+                <div id="res-roast-bar" class="h-full bg-[#D94E1F] dark:bg-[#38BDF8] transition-all duration-300" style="width: 82%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="res-4letter-pill" class="px-3 py-1 rounded font-mono text-sm font-bold bg-[#D94E1F] text-white dark:bg-[#38BDF8] dark:text-slate-950 tracking-widest">
+                FRMH
+              </span>
+              <span id="res-movement" class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded border border-[var(--border-color)] bg-[var(--subtle-bg)]">
+                MOVEMENT
+              </span>
+            </div>
+
+            <div>
+              <h2 id="res-title" class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Archetype Title</h2>
+              <p id="res-tagline" class="font-mono text-xs sm:text-sm text-[#D94E1F] dark:text-[#38BDF8] mt-1"></p>
+            </div>
+
+            <p id="res-manifesto" class="text-sm sm:text-base text-[var(--muted-color)] leading-relaxed"></p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div class="p-3 rounded border border-[var(--border-color)] bg-[var(--subtle-bg)]/50 space-y-1">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--muted-color)]">Uniform &amp; Brew</div>
+                <div id="res-materials" class="text-xs font-medium leading-snug"></div>
+              </div>
+              <div class="p-3 rounded border border-[var(--border-color)] bg-[var(--subtle-bg)]/50 space-y-1">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--muted-color)]">Studio Flex</div>
+                <div id="res-strengths" class="text-xs font-medium leading-snug"></div>
+              </div>
+              <div class="p-3 rounded border border-[var(--border-color)] bg-[var(--subtle-bg)]/50 space-y-1">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--muted-color)]">Blindspot</div>
+                <div id="res-weakness" class="text-xs font-medium leading-snug"></div>
+              </div>
+            </div>
+
+            <!-- Reshufflable Client / QS Excuse Box -->
+            <div class="p-3.5 rounded border border-dashed border-[#D94E1F]/60 dark:border-[#38BDF8]/60 bg-[#D94E1F]/5 dark:bg-[#38BDF8]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="font-mono text-[10px] font-bold uppercase text-[#D94E1F] dark:text-[#38BDF8]">LIVE CLIENT / QS EXCUSE</div>
+                <p id="res-excuse-text" class="font-mono text-xs sm:text-sm italic leading-snug"></p>
+              </div>
+              <button type="button" id="btn-new-excuse" class="px-3 py-1.5 rounded font-mono text-[11px] uppercase tracking-wider border border-[var(--border-color)] bg-[var(--card-bg)] hover:border-[#D94E1F] dark:hover:border-[#38BDF8] shrink-0 cursor-pointer">
+                New Excuse
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Axis Spectrum Bars -->
+      <div class="drafting-box rounded-lg p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between border-b border-[var(--border-color)] pb-3">
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold">4-Axis Typological Spectrum</h3>
+            <p class="font-mono text-xs text-[var(--muted-color)]">SCORE DISTRIBUTION ACROSS THE 8 STUDIO SHEETS</p>
+          </div>
+          <span class="font-mono text-xs text-[var(--muted-color)]">8 SHEETS</span>
+        </div>
+        <div id="res-spectrum-bars" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+
+      <!-- Shareable Studio Result Card & Copy Buttons -->
+      <div class="drafting-box rounded-lg p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-color)] pb-3">
+          <div>
+            <div class="font-mono text-xs text-[#D94E1F] dark:text-[#38BDF8] font-bold uppercase">SPEC SHEET - SHARE &amp; COMPARE</div>
+            <h3 class="font-display text-lg sm:text-xl font-bold">Shareable Studio Result Card</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-copy-code" class="px-3.5 py-2 rounded font-mono text-xs uppercase tracking-wider border border-[var(--border-color)] bg-[var(--subtle-bg)] hover:border-[#D94E1F] dark:hover:border-[#38BDF8] transition-colors cursor-pointer">
+              <span id="btn-copy-code-label">Copy 4-Letter Code</span>
+            </button>
+            <button type="button" id="btn-copy-summary" class="px-4 py-2 rounded font-mono text-xs uppercase tracking-wider font-bold bg-[#D94E1F] text-white dark:bg-[#38BDF8] dark:text-slate-950 hover:opacity-90 transition-opacity cursor-pointer">
+              <span id="btn-copy-summary-label">Copy Result Summary</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7 rounded-md border border-[var(--border-color)] bg-[var(--subtle-bg)]/60 p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="font-mono text-[10px] uppercase tracking-widest text-[var(--muted-color)]">STUDIO TYPOLOGY CREDENTIAL</div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span id="share-card-code" class="px-2.5 py-0.5 rounded font-mono text-sm font-bold bg-[#D94E1F] text-white dark:bg-[#38BDF8] dark:text-slate-950 tracking-widest">FRMH</span>
+                  <h4 id="share-card-title" class="font-display font-bold text-lg sm:text-xl">Title</h4>
+                </div>
+              </div>
+              <span id="share-card-roast" class="font-mono text-[10px] px-2 py-0.5 rounded border border-[var(--border-color)] bg-[var(--card-bg)] text-[var(--muted-color)]">ROAST 82%</span>
+            </div>
+
+            <p id="share-card-tagline" class="text-xs sm:text-sm italic text-[var(--muted-color)]"></p>
+
+            <div id="share-card-axes" class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11px]"></div>
+
+            <div class="pt-2 border-t border-[var(--border-color)] flex items-center justify-between gap-2 font-mono text-[10px] text-[var(--muted-color)]">
+              <span class="truncate">LINK: <span id="share-card-url" class="text-[var(--ink-color)]"></span></span>
+              <span class="shrink-0">THE ARCHITECTURAL MATRIX</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-md border border-[var(--border-color)] bg-[var(--card-bg)] p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-[var(--muted-color)]">PLAIN-TEXT DISPATCH</span>
+              <button type="button" id="btn-toggle-share-preview" class="font-mono text-[10px] uppercase underline text-[#D94E1F] dark:text-[#38BDF8] cursor-pointer">
+                Hide Text
+              </button>
+            </div>
+            <pre id="share-card-plaintext" class="font-mono text-[11px] leading-relaxed whitespace-pre-wrap break-words p-3 rounded border border-[var(--border-color)] bg-[var(--subtle-bg)]/50 text-[var(--ink-color)] select-all flex-1 overflow-x-auto"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 4x4 Matrix Explorer -->
+      <div class="drafting-box rounded-lg p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-color)] pb-3">
+          <div>
+            <div class="font-mono text-xs text-[#D94E1F] dark:text-[#38BDF8] font-bold uppercase">Interactive Typology Map</div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold">The 16 Architectural Personalities</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-color)] mt-0.5">Click any cell in the 4x4 matrix below to inspect its profile.</p>
+          </div>
+          <span class="font-mono text-xs text-[var(--muted-color)]">4x4 MATRIX</span>
+        </div>
+
+        <div id="results-matrix-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="matrix-inspector-panel" class="p-5 rounded-md border border-[var(--border-color)] bg-[var(--subtle-bg)]/80 space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[var(--border-color)] py-5 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-[var(--muted-color)]">
+      <div>THE ARCHITECTURAL MATRIX - BRITISH STUDIO EDITION</div>
+      <div>DRAWN TO SCALE - ALL DIMENSIONS IN MILLIMETRES</div>
+    </div>
+  </footer>
+
+  <!-- MODAL: 16-ARCHETYPE DIRECTORY -->
+  <div id="directory-modal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="drafting-box rounded-lg max-w-5xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-[var(--border-color)] flex items-center justify-between bg-[var(--card-bg)]">
+        <div>
+          <span class="font-mono text-[10px] text-[#D94E1F] dark:text-[#38BDF8] uppercase tracking-wider font-bold">COMPLETE TAXONOMY</span>
+          <h3 id="modal-title" class="font-display text-lg sm:text-xl font-bold">The 16 Architectural Archetypes</h3>
+        </div>
+        <button type="button" id="btn-close-matrix" class="px-3 py-1.5 rounded border border-[var(--border-color)] hover:border-[#D94E1F] dark:hover:border-[#38BDF8] font-mono text-xs cursor-pointer">
+          CLOSE [X]
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-5 bg-[var(--bg-color)]">
+        <div id="modal-matrix-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="modal-detail-box" class="p-4 sm:p-5 rounded-md border border-[var(--border-color)] bg-[var(--card-bg)]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="px-4 py-3 rounded-md border border-[#D94E1F] dark:border-[#38BDF8] bg-[var(--card-bg)] shadow-lg font-mono text-xs flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-[#D94E1F] dark:bg-[#38BDF8]"></span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ALL 16 ARCHITECTURAL PERSONALITIES (BRITISH STUDIO EDITION)
+    // =========================================================================
+    const ARCHETYPES = {
       FRMH: {
-        code: "FRMH",
-        title: "The Concrete Bond-Villain",
-        tagline: "It's not a roof, Fiona - it's an existential concrete gesture.",
-        movement: "Weaponised Brutalism",
-        manifesto: "Gravity is a personal insult and plasterboard is a moral failing. Why hide a 40-tonne concrete beam behind Dulux Magnolia when it can loom menacingly over the kettle?",
-        materials: "Black COS turtleneck, round frames & triple espresso",
-        strengths: "“That damp patch is an intentional dialogue with British drizzle.”",
-        weakness: "Echoey rooms where a dropped spoon sets off a seismic alarm.",
-        contractorQuote: "“Museum-grade shuttered concrete for a dental surgery in Solihull. Send a priest.”",
-        idealCommission: "A cliffside Cornish bunker or unyielding HMRC HQ."
+        code: 'FRMH',
+        title: 'The Concrete Bond-Villain',
+        tagline: '"It is not a roof, Fiona - it is a 40-tonne concrete statement."',
+        movement: 'Brutalism & Monumental Mass',
+        manifesto: 'You treat gravity as a personal challenge and plasterboard as an act of cowardice. Shuttered concrete, deep reveals, and unapologetic structural weight define your work.',
+        materials: 'Black turtleneck, tortoiseshell specs & Pret triple espresso',
+        strengths: 'Unforgettable spatial gravity & structural honesty',
+        weakness: 'Echoes like a cathedral and scares the QS',
+        roastScore: 91,
+        excuses: [
+          '"That damp patch is an intentional dialogue with British drizzle."',
+          '"No, we cannot add skirting boards - it breaks the concrete horizon."',
+          '"The acoustic echo simply encourages thoughtful conversation."'
+        ]
       },
       FRMA: {
-        code: "FRMA",
-        title: "The Parametric Chaos Goblin",
-        tagline: "My structural engineer weeps in four dimensions.",
-        movement: "Deconstructivist Acrobatics",
-        manifesto: "Right angles are for cowards and quantity surveyors. You sculpt colliding titanium shards and non-Euclidean roofs that give the QS a migraine.",
-        materials: "Asymmetric black jacket, £8.5k workstation & lukewarm Red Bull",
-        strengths: "“We can't put a WC there - it ruins the spline's kinetic palimpsest!”",
-        weakness: "Every single pane of glass is a bespoke trapezoid costing £18k.",
-        contractorQuote: "“No dimensions on Drawing A-402 - just 'NURBS control points' and despair.”",
-        idealCommission: "A docklands museum shaped like a crumpled metallic soup tin."
+        code: 'FRMA',
+        title: 'The Parametric Chaos Goblin',
+        tagline: '"My structural engineer weeps in four dimensions."',
+        movement: 'Deconstructivism & Parametric Form',
+        manifesto: 'Right angles feel suspiciously ordinary to you. Sweeping splines, angled steelwork, and complex geometry keep your studio buzzing until 2 am.',
+        materials: 'Asymmetric black jacket, loud laptop fan & cold brew',
+        strengths: 'Eye-stopping silhouettes & bold spatial ambition',
+        weakness: 'Every window pane is a custom trapezoid',
+        roastScore: 95,
+        excuses: [
+          '"A square room is simply a box that gave up trying."',
+          '"The script generated 400 options; this one has the most drama."',
+          '"Rainwater drainage is an exciting late-stage detail."'
+        ]
       },
       FRCH: {
-        code: "FRCH",
-        title: "The £850/Hr Shadow-Gap Monk",
-        tagline: "14 hours aligning a 3mm brass shadow-gap - worth every second.",
-        movement: "Obsessive Regionalism",
-        manifesto: "You reject skirting boards and modern sanity for hand-planed joinery, lime plaster, and charred larch. A crooked picture frame ruins your week.",
-        materials: "Selvedge denim, linen chore coat & V60 pour-over",
-        strengths: "“Practical completion slipped four months while the bronze ironmongery found its peace.”",
-        weakness: "A £60k cedar garden room with zero space for the Henry Hoover.",
-        contractorQuote: "“19 larch boards rejected because 'the grain looked anxious.'”",
-        idealCommission: "A Cotswolds Zen pavilion or £4m Highland bothy."
+        code: 'FRCH',
+        title: 'The Shadow-Gap Perfectionist',
+        tagline: '"I spent three hours tweaking a 3mm reveal nobody will spot."',
+        movement: 'Tectonic Craft & Regional Detail',
+        manifesto: 'You care deeply about how timber meets stone, how shadows fall across lime plaster, and how joinery ages with quiet dignity.',
+        materials: 'Workwear overshirt, sturdy boots & hand-poured filter coffee',
+        strengths: 'Obsessive detailing & tactile material warmth',
+        weakness: 'Running late because the larch samples were not quite right',
+        roastScore: 76,
+        excuses: [
+          '"We are just waiting for the bronze to weather with dignity."',
+          '"A 2mm shadow gap would have looked terribly careless."',
+          '"Good joinery cannot be rushed by a spreadsheet."'
+        ]
       },
       FRCA: {
-        code: "FRCA",
-        title: "The Fermented Mushroom Alchemist",
-        tagline: "Yes, the load-bearing column is 3D-printed mycelium - and yes, it's breathing.",
-        movement: "Biomimetic Computation",
-        manifesto: "Why pour cement when a robot arm can extrude living fungus and hempcrete into algorithmic coral? Half medieval builder, half mad scientist.",
-        materials: "Patagonia gilet, muddy trail shoes & oat matcha",
-        strengths: "“Oyster mushrooms after April rain mean the microbiome is thriving!”",
-        weakness: "Explaining to Building Control why the pier smells of Stilton.",
-        contractorQuote: "“Do we ring a chippy, a Python coder, or a mycologist?”",
-        idealCommission: "A Kew botanical lab or off-grid eco-sanctuary."
+        code: 'FRCA',
+        title: 'The Bio-Tectonic Tinkerer',
+        tagline: '"What if the load-bearing wall grows itself and smells of moss?"',
+        movement: 'Biomimetic & Experimental Craft',
+        manifesto: 'You blend natural materials, digital fabrication, and ecological curiosity into small, experimental structures that challenge standard building habits.',
+        materials: 'Fleece gilet, muddy trainers & oat matcha',
+        strengths: 'Inventive material pairing & ecological curiosity',
+        weakness: 'Building Control asks awkward questions about longevity',
+        roastScore: 86,
+        excuses: [
+          '"It is not a quirk, it is a living material prototype."',
+          '"We replaced standard cement with something much more interesting."',
+          '"Nature has been building without a QS for millions of years."'
+        ]
       },
       FEMH: {
-        code: "FEMH",
-        title: "The Zero-Skirting Minimalist",
-        tagline: "Where are the light switches? Behind a motorised travertine slab, obviously.",
-        movement: "Neo-Miesian Perfection",
-        manifesto: "Travertine, frameless glass, zero architraves, and zero mercy for clutter. If the client owns a toaster, it gets locked in the basement.",
-        materials: "Crisp white shirt, tailored charcoal & handleless espresso",
-        strengths: "“Plug sockets ruin the visual silence - charge your phone in the plant room.”",
-        weakness: "Zero acoustic absorption and nowhere to plug in a Dyson.",
-        contractorQuote: "“Laser-levelled grout to 0.2mm so the ceiling shadow wouldn't 'vibrate.'”",
-        idealCommission: "A Mayfair townhouse gut-renovation for a clutter-hater."
+        code: 'FEMH',
+        title: 'The Zero-Skirting Minimalist',
+        tagline: '"Where are the plug sockets? Hidden behind a magnet, obviously."',
+        movement: 'Neo-Modernist Purism',
+        manifesto: 'Clean planes, calm proportions, and razor-sharp junctions rule your drawings. Domestic clutter is your sworn enemy.',
+        materials: 'Crisp shirt, tailored trousers & double espresso',
+        strengths: 'Visual calm, crisp geometry & gallery-like poise',
+        weakness: 'Nowhere obvious to hide a kettle or toaster',
+        roastScore: 84,
+        excuses: [
+          '"Visible sockets disrupt the calm of the elevation."',
+          '"Less is more, especially when the joiner charges by the hour."',
+          '"Just keep the kettle in the utility cupboard."'
+        ]
       },
       FEMA: {
-        code: "FEMA",
-        title: "The Aerospace Truss Fetishist",
-        tagline: "Why build a ceiling when you can suspend an ETFE pillow on aircraft cables?",
-        movement: "High-Tech Expressionism",
-        manifesto: "Buildings should look like supersonic jets parked in the City. Exposed diagrids, tensioned cables, and dramatic sky-lobbies get your pulse racing.",
-        materials: "Silver bomber jacket, aluminium case & nitro cold-brew",
-        strengths: "“Those exposed ducts aren't unfinished - they're heroic circulation!”",
-        weakness: "Abseiling window-cleaning bills that rival a small navy.",
-        contractorQuote: "“Half the steel arrived stamped 'Aeronautical Grade - White Gloves Only.'”",
-        idealCommission: "An airport concourse or cantilevered Thames footbridge."
+        code: 'FEMA',
+        title: 'The Structural Show-Off',
+        tagline: '"Why hide a steel truss when it looks like a suspension bridge?"',
+        movement: 'High-Tech & Expressive Structure',
+        manifesto: 'Exposed steelwork, tension cables, and dramatic spans excite you. Your buildings wear their engineering proudly on the outside.',
+        materials: 'Clean shell jacket, metal pen & iced coffee',
+        strengths: 'Bold spans, clear structure & striking presence',
+        weakness: 'Steel prices make the client sit down quickly',
+        roastScore: 88,
+        excuses: [
+          '"Structure is the best ornament a building can wear."',
+          '"We only needed that extra steelwork for the cantilever."',
+          '"It reads like a piece of precision engineering."'
+        ]
       },
       FECH: {
-        code: "FECH",
-        title: "The Solstice Sunbeam Poet",
-        tagline: "I choreographed a 4:15 pm equinox ray onto a damp pebble.",
-        movement: "Phenomenological Silence",
-        manifesto: "Alabaster, still water, and razor-thin rooflights designed to make visitors whisper and weep over a patch of afternoon sunlight.",
-        materials: "Cashmere scarf, soft suede & chamomile tea",
-        strengths: "“Forget central heating - feel the poetic rhythm of a Yorkshire dusk.”",
-        weakness: "Clients asking where to dump wet wellies breaks your heart.",
-        contractorQuote: "“Hand-waxed concrete until it felt like 'a misty Hebridean morning.'”",
-        idealCommission: "A cliffside bathhouse or quiet woodland chapel."
+        code: 'FECH',
+        title: 'The Daylight & Silence Poet',
+        tagline: '"I designed a corridor around a 4 pm beam of winter sun."',
+        movement: 'Atmospheric & Quiet Modernism',
+        manifesto: 'You tune space around natural light, acoustic hush, and gentle transitions so people slow down the moment they step inside.',
+        materials: 'Soft knitwear, suede shoes & herbal tea',
+        strengths: 'Moody daylighting, calm atmosphere & human poise',
+        weakness: 'Clients who want bright spotlights everywhere',
+        roastScore: 72,
+        excuses: [
+          '"Try turning off the overhead lights and watching the wall."',
+          '"A quieter room makes the garden feel twice as large."',
+          '"Shadow gives the bright moments somewhere to land."'
+        ]
       },
       FECA: {
-        code: "FECA",
-        title: "The Sentient Facade DJ",
-        tagline: "My building blinks, shimmers, and judges your circadian rhythm.",
-        movement: "Kinetic Architecture",
-        manifesto: "Static walls are boring. You wrap intimate spaces in motorised louvres and dichroic glass that shift with sunlight and passers-by.",
-        materials: "Iridescent windbreaker, smart-ring & yuzu soda",
-        strengths: "“The facade isn't jammed - it's dancing to local pollen counts.”",
-        weakness: "Four facade fins freeze half-open like a winking robot in winter.",
-        contractorQuote: "“Needs a firmware reboot before the caretaker can unlock the doors.”",
-        idealCommission: "A flagship retail pavilion or summer art installation."
+        code: 'FECA',
+        title: 'The Kinetic Facade Dreamer',
+        tagline: '"My pavilion shifts with the sun, the breeze, and a bit of code."',
+        movement: 'Kinetic & Responsive Design',
+        manifesto: 'Static boxes bore you. You like screens, louvres, and light-catching skins that give small spaces a playful, shifting character.',
+        materials: 'Lightweight jacket, smart watch & sparkling water',
+        strengths: 'Playful facades, light play & memorable identity',
+        weakness: 'Moving parts eventually need a maintenance contract',
+        roastScore: 83,
+        excuses: [
+          '"The facade is adapting to the afternoon sun."',
+          '"A building should feel alive rather than frozen."',
+          '"It looks different every time you walk past."'
+        ]
       },
       URMH: {
-        code: "URMH",
-        title: "The Indestructible Brick Dad",
-        tagline: "Brick arches and cast-iron trusses so heavy your great-grandkids can't break them.",
-        movement: "Civic Structuralism",
-        manifesto: "Flemish-bond brick and riveted steel outlive every fad. Every pier proudly shows its load path and means serious civic business.",
-        materials: "Waxed Barbour jacket, brogue boots & builders' tea",
-        strengths: "“Why use a 150mm beam when a 600mm girder gives a 400-year warranty?”",
-        weakness: "Accidentally engineering a garden shed like St Pancras station.",
-        contractorQuote: "“At last - drawings that actually obey basic physics.”",
-        idealCommission: "A northern railway concourse, covered market, or civic hall."
+        code: 'URMH',
+        title: 'The Heavy-Brick Traditionalist',
+        tagline: '"Built in brick and iron so your grandkids can argue over it too."',
+        movement: 'Civic Structuralism & Heritage',
+        manifesto: 'You trust solid masonry, clear load paths, and time-tested civic proportions that anchor a street with confidence.',
+        materials: 'Waxed jacket, brogues & builders tea',
+        strengths: 'Durability, civic weight & sensible load paths',
+        weakness: 'Occasionally over-engineering a garden shed',
+        roastScore: 68,
+        excuses: [
+          '"Good brick has outlasted worse trends than this."',
+          '"You cannot value-engineer a solid load path."',
+          '"It will still be standing when we are all retired."'
+        ]
       },
       URMA: {
-        code: "URMA",
-        title: "The Megastructure Tyrant",
-        tagline: "Why design one house when you can plug 4,000 pods into a steel super-grid?",
-        movement: "Neo-Metabolism",
-        manifesto: "You think in transport corridors, mega-frames, and plug-in capsules - solving density with heroic steel grids that snap together like Meccano.",
-        materials: "High-vis gilet over hoodie, cargos & canned iced coffee",
-        strengths: "“Not a concrete slab - a flexible 3D urban matrix for future pods!”",
-        weakness: "Accidentally turning a suburban retail park into the Death Star.",
-        contractorQuote: "“We need three tower cranes just for the 'secondary' sky-bridge.”",
-        idealCommission: "A vertical rail interchange or high-density urban hub."
+        code: 'URMA',
+        title: 'The Mega-Grid Planner',
+        tagline: '"Why draw one building when you can draw a modular city frame?"',
+        movement: 'Structural Urbanism & Modularity',
+        manifesto: 'You think in repeatable grids, shared cores, and adaptable frameworks that scale up cleanly without losing order.',
+        materials: 'Site hi-vis, cargo trousers & canned coffee',
+        strengths: 'Scalable systems, clear circulation & urban logic',
+        weakness: 'Seeing every tiny brief as a masterplan',
+        roastScore: 81,
+        excuses: [
+          '"If we lock the grid now, changes later are easy."',
+          '"Think of it as a kit of parts with ambition."',
+          '"The circulation logic holds together at every scale."'
+        ]
       },
       URCH: {
-        code: "URCH",
-        title: "The Passive-Solar Grandpa",
-        tagline: "Builders nailed cross-ventilation 500 years ago - stop buying giant heat pumps.",
-        movement: "Bioclimatic Vernacular",
-        manifesto: "Historic barns and stone cottages already solved comfort without apps. You build warm, grounded spaces from reclaimed brick and oak.",
-        materials: "Checked wool overshirt, Blundstones & filter coffee",
-        strengths: "“No cooling needed - just crack the clerestory vents at 6:00 am sharp!”",
-        weakness: "Flinching like a vampire at the phrase 'anthracite uPVC.'",
-        contractorQuote: "“Best working drawings all year - every material is local.”",
-        idealCommission: "A village school, cider co-op, or co-housing terrace."
+        code: 'URCH',
+        title: 'The Passive-Solar Pragmatist',
+        tagline: '"Cross-ventilation and good orientation beat a complicated gadget."',
+        movement: 'Vernacular & Low-Energy Craft',
+        manifesto: 'You look to local climate, natural airflow, and honest materials first, keeping buildings comfortable without unnecessary fuss.',
+        materials: 'Check shirt, walking boots & filter coffee',
+        strengths: 'Low-energy sense, warmth & grounded charm',
+        weakness: 'Sighing whenever someone pitches an over-complicated gadget',
+        roastScore: 64,
+        excuses: [
+          '"Open that window and feel the cross-breeze do the work."',
+          '"Simple detailing rarely breaks on a rainy Tuesday."',
+          '"The orientation does half the heating for free."'
+        ]
       },
       URCA: {
-        code: "URCA",
-        title: "The Ruins-Obsessed Alley Rat",
-        tagline: "Never knock down a crumbling 1918 mill when you can jam CLT pods inside it.",
-        movement: "Adaptive Reuse",
-        manifesto: "Derelict mills, rusted shipyards, and gritty back-alleys excite you way more than blank green fields. You slot crisp timber inside scarred shells.",
-        materials: "Indoors beanie, workwear jacket & cortado",
-        strengths: "“Flaking paint and old cast-iron pipes give the studio real grit!”",
-        weakness: "Loving structural rust stains that give insurers palpitations.",
-        contractorQuote: "“Every wall we open reveals an unmapped drain - and they cheer.”",
-        idealCommission: "A converted Victorian power station or food-hall warehouse."
+        code: 'URCA',
+        title: 'The Adaptive-Reuse Surgeon',
+        tagline: '"Keep the old factory bones - slot a crisp new timber room inside."',
+        movement: 'Adaptive Reuse & Urban Salvage',
+        manifesto: 'You love working inside existing buildings, pairing weathered character with clean, practical interventions that respect what came before.',
+        materials: 'Beanie, vintage jacket & cortado',
+        strengths: 'Smart reuse, character preservation & clever fit-outs',
+        weakness: 'Surprises behind every old plaster wall on site',
+        roastScore: 74,
+        excuses: [
+          '"The existing brickwork brings history you cannot fake."',
+          '"We are editing the building, not erasing it."',
+          '"Every historic slab hides at least one surprise."'
+        ]
       },
       UEMH: {
-        code: "UEMH",
-        title: "The Corporate Curtain-Wall Robot",
-        tagline: "A 9-metre bay, a crisp glass grid, and zero sentimental waffle.",
-        movement: "International Style",
-        manifesto: "Clarity, repetition, and clean floorplates win every time. Sharp glass-and-steel grids that look calm, rational, and expensively put-together.",
-        materials: "Pressed white shirt, black blazer & 8:00 am double espresso",
-        strengths: "“Standardising 4,200 panels saved 11% and boosted floorplate efficiency.”",
-        weakness: "Looks identical in Canary Wharf, Frankfurt, and a retail park.",
-        contractorQuote: "“Every floor uses the exact same curtain-wall unit. Pure bliss.”",
-        idealCommission: "A global HQ, bio-lab, or diplomatic embassy."
+        code: 'UEMH',
+        title: 'The Crisp-Grid Rationalist',
+        tagline: '"A clean structural bay, clear daylight, and zero fuss."',
+        movement: 'Rational Modernism',
+        manifesto: 'Order, efficiency, and clear floorplates are your strengths. You make complex briefs feel calm, legible, and well organised.',
+        materials: 'Smart shirt, dark blazer & black coffee',
+        strengths: 'Clarity, efficiency & dependable coordination',
+        weakness: 'Sometimes playing it a touch too safe on ornament',
+        roastScore: 66,
+        excuses: [
+          '"A consistent grid keeps every trade on the same page."',
+          '"Clear circulation solves half the brief before we start."',
+          '"It does the job cleanly without drama."'
+        ]
       },
       UEMA: {
-        code: "UEMA",
-        title: "The Grasshopper Optimisation Nerd",
-        tagline: "14,000 wind and sun runs so your piazza won't blow away your flat white.",
-        movement: "Computational Urbanism",
-        manifesto: "Every setback, void, and shading fin is tuned by solar heatmaps, wind scripts, and daylight data rather than gut instinct alone.",
-        materials: "Noise-cancelling cans, mechanical keyboard & zero-sugar energy",
-        strengths: "“Tilting louvre #412 by 0.6° lifts annual daylight by 0.04%!”",
-        weakness: "Tweaking a shading fin for four hours and forgetting the front door.",
-        contractorQuote: "“Every single south fin is a different angle. Send help.”",
-        idealCommission: "A low-carbon innovation quarter or smart transit hub."
+        code: 'UEMA',
+        title: 'The Data-Driven Optimiser',
+        tagline: '"I tested 500 layouts for daylight, airflow, and floor area."',
+        movement: 'Performance & Computational Design',
+        manifesto: 'You back up design moves with daylight studies, thermal balance, and layout metrics so every square metre earns its keep.',
+        materials: 'Headphones, mechanical keyboard & iced latte',
+        strengths: 'Performance tuning, smart layouts & analytical rigour',
+        weakness: 'Spending an extra hour comparing two 0.3% gains',
+        roastScore: 77,
+        excuses: [
+          '"The daylight study shows this massing wins easily."',
+          '"We tested twelve options before picking this one."',
+          '"The numbers make the layout hard to argue with."'
+        ]
       },
       UECH: {
-        code: "UECH",
-        title: "The Pale-Birch Therapy Architect",
-        tagline: "Pale ash joinery, soft daylight, and chairs so calm you forgive your ex.",
-        movement: "Scandinavian Humanism",
-        manifesto: "Quiet, sunlit dignity over shouting facades. Pale birch, acoustic wool, and gentle curves that make clinics and libraries feel human.",
-        materials: "Oatmeal merino knit, clean trainers & cardamom bun",
-        strengths: "“Hard surfaces spike stress - so we lined the stairwell in ash slats.”",
-        weakness: "Breaking into a sweat if anyone suggests dark moody walls.",
-        contractorQuote: "“Even the basement plant room has birch slats and soft cove lights.”",
-        idealCommission: "A neighbourhood library, nursery, or wellness centre."
+        code: 'UECH',
+        title: 'The Warm-Timber Humanist',
+        tagline: '"Pale timber, soft light, and rooms people genuinely like using."',
+        movement: 'Humanist & Nordic-Inspired Design',
+        manifesto: 'You prioritise everyday comfort, acoustic calm, and warm, approachable materials that make schools, homes, and studios feel welcoming.',
+        materials: 'Oatmeal jumper, trainers & coffee with a pastry',
+        strengths: 'Everyday comfort, warmth & approachable spaces',
+        weakness: 'Reluctant to go harsh or overly theatrical',
+        roastScore: 62,
+        excuses: [
+          '"People stay longer when the acoustics feel gentle."',
+          '"Timber warms up a practical layout straight away."',
+          '"Let us make the everyday routine feel effortless."'
+        ]
       },
       UECA: {
-        code: "UECA",
-        title: "The Flat-Pack Passivhaus Zealot",
-        tagline: "Arrived on three lorries, clicked up in two days, and powers the street.",
-        movement: "Prefabricated Passivhaus",
-        manifesto: "Architecture as precision product design: airtight timber cassettes, factory tolerances, solar glass, and almost zero site waste.",
-        materials: "Merino quarter-zip, laser disto & oat flat white",
-        strengths: "“No bay window - it breaks the 1.2m lorry grid and hurts airtightness.”",
-        weakness: "Treating a cosy family semi like an aerospace cleanroom.",
-        contractorQuote: "“Weather-tight before Tuesday lunch. Didn't even fill a skip.”",
-        idealCommission: "A net-zero modular terrace or rapid infill housing."
+        code: 'UECA',
+        title: 'The Modular Passivhaus Builder',
+        tagline: '"Precision modules, tight thermal envelopes, and zero wasted effort."',
+        movement: 'Prefabricated & High-Efficiency Design',
+        manifesto: 'You like repeatable modules, airtight performance, and smart prefabrication that cuts waste and speeds up delivery.',
+        materials: 'Zip fleece, laser measure & oat flat white',
+        strengths: 'Efficiency, repeatability & low-waste thinking',
+        weakness: 'Guarding the module grid fiercely against late tweaks',
+        roastScore: 73,
+        excuses: [
+          '"Moving that wall 150mm breaks the whole module."',
+          '"Tight tolerances now save headaches on site later."',
+          '"Pre-engineered once, built smoothly every time."'
+        ]
       }
     };
 
-    /**
-     * 2. 8 PUNCHY BRITISH STUDIO QUESTIONS (2 PER AXIS)
-     */
+    // =========================================================================
+    // 2. 8 SNAPPY BRITISH STUDIO QUESTIONS (2 PER AXIS)
+    // =========================================================================
     const QUESTIONS = [
-      // --- AXIS 1: FORM (F) vs FUNCTION (U) ---
       {
         id: 1,
-        axis: "FU",
-        axisName: "AXIS I // FORM vs. FUNCTION",
-        format: "MULTIPLE CHOICE",
-        scenario: "SHEET 01 // FIRST FIVE MINUTES ON TRACE",
-        question: "A client wants a 'modest cultural pavilion' on the coast. Where does your pencil go first?",
-        subtext: "One quick sketch before the budget talk starts.",
+        axis: 'FU',
+        axisName: 'AXIS I - FORM vs. FUNCTION',
+        format: 'MULTIPLE CHOICE',
+        scenario: 'SHEET 01 // FIRST FIVE MINUTES ON TRACE',
+        question: 'A client asks for a modest coastal studio. Where does your pencil go first?',
+        subtext: 'Pick the instinct that hits you before reality or the QS enters the room.',
         options: [
           {
-            label: "A £1.4m gravity-defying concrete cantilever",
-            detail: "Figure out how to hold it up after they fall for the render.",
-            reaction: "“It's not a roof, Fiona - it's an existential concrete gesture.” Engineer weeping.",
-            pole: "F",
-            weight: 2,
-            icon: "form"
+            label: 'A bold cantilevered roof that steals the show',
+            detail: 'Figure out how to support it once the sketch looks great.',
+            reaction: 'Classic form play - your structural engineer just sighed.',
+            pole: 'F',
+            weight: 2
           },
           {
-            label: "Accessible WCs, Part M ramps, and delivery flow",
-            detail: "Nothing kills good design faster than a queue for the loo.",
-            reaction: "Rare maturity. Someone remembered humans have bladders.",
-            pole: "U",
-            weight: 2,
-            icon: "function"
+            label: 'Plan the loos, storage, and access routes first',
+            detail: 'Make sure the daily routine works before adding drama.',
+            reaction: 'Sensible stuff. Someone has to remember the storage.',
+            pole: 'U',
+            weight: 2
           },
           {
-            label: "One killer sea-view frame, then tuck the rooms behind",
-            detail: "Nail the magazine cover shot and keep it habitable.",
-            reaction: "Strategic vanity - one big view and tidy rooms behind it.",
-            pole: "F",
-            weight: 1,
-            icon: "form"
+            label: 'Frame one killer sea view, then tuck rooms behind it',
+            detail: 'Nail the hero shot while keeping the plan workable.',
+            reaction: 'A strong view sells the dream fast.',
+            pole: 'F',
+            weight: 1
           },
           {
-            label: "A clean structural grid tuned to winter sun",
-            detail: "Let disciplined geometry shape the massing.",
-            reaction: "Crisp grid discipline. A retired modernist just smiled.",
-            pole: "U",
-            weight: 1,
-            icon: "function"
+            label: 'Set out a clean grid based on sun and access',
+            detail: 'Let order and daylight shape the rooms.',
+            reaction: 'Neat and logical - the grid does the heavy lifting.',
+            pole: 'U',
+            weight: 1
           }
         ]
       },
       {
         id: 2,
-        axis: "FU",
-        axisName: "AXIS I // FORM vs. FUNCTION",
-        format: "YES / NO",
-        scenario: "SHEET 02 // THE PART K STAIR DILEMMA",
-        question: "Your handrail-free floating stair eats 22% of the budget and annoys Building Control. Fight to keep it?",
-        subtext: "Dramatic silhouette vs. not getting sued.",
+        axis: 'FU',
+        axisName: 'AXIS I - FORM vs. FUNCTION',
+        format: 'YES / NO',
+        scenario: 'SHEET 02 // THE DRAMATIC STAIR',
+        question: 'Your sculptural stair looks unreal in photos, but Building Control wants an extra handrail and more landing space. Do you fight to keep the look?',
+        subtext: 'Pure visual drama vs. easy everyday compliance.',
         options: [
           {
-            label: "YES - Handrails are for cowards",
-            detail: "Nobody frames a photo of a sensible hallway.",
-            reaction: "Peak ego. Award-worthy portfolio, Building Control headache.",
-            pole: "F",
-            weight: 2,
-            icon: "yes"
+            label: 'YES - Keep the sculptural look',
+            detail: 'Photos last forever; compromise feels dull.',
+            reaction: 'Bold call - prepare for a lively chat with Building Control.',
+            pole: 'F',
+            weight: 2
           },
           {
-            label: "NO - Bin it and save the budget",
-            detail: "Spend the cash on acoustics, light, and safe stairs.",
-            reaction: "Sensible hero. The site foreman approves.",
-            pole: "U",
-            weight: 2,
-            icon: "no"
+            label: 'NO - Make it practical and compliant',
+            detail: 'A great building works smoothly for everyone.',
+            reaction: 'Practical win - fewer headaches on site later.',
+            pole: 'U',
+            weight: 2
           }
         ]
       },
-
-      // --- AXIS 2: RAW / TECTONIC (R) vs SLEEK / ETHEREAL (E) ---
       {
         id: 3,
-        axis: "RE",
-        axisName: "AXIS II // RAW vs. ETHEREAL",
-        format: "MULTIPLE CHOICE",
-        scenario: "SHEET 03 // THE SAMPLE TRAY",
-        question: "Which material trio goes on the table for a picky client?",
-        subtext: "Your sample board gives the game away immediately.",
+        axis: 'RE',
+        axisName: 'AXIS II - RAW vs. ETHEREAL',
+        format: 'MULTIPLE CHOICE',
+        scenario: 'SHEET 03 // THE MATERIAL BOARD',
+        question: 'You are laying out material samples for a client meeting. Which mix feels most like you?',
+        subtext: 'Choose the textures you reach for without thinking.',
         options: [
           {
-            label: "Board-formed concrete, blackened steel & charred larch",
-            detail: "Heavy, moody, unapologetic texture.",
-            reaction: "Bunker chic engaged. Black turtleneck energy.",
-            pole: "R",
-            weight: 2,
-            icon: "raw"
+            label: 'Board-marked concrete, dark steel & rough timber',
+            detail: 'Heavy, textured surfaces with clear weight.',
+            reaction: 'Proper tactile grit - zero pretence.',
+            pole: 'R',
+            weight: 2
           },
           {
-            label: "Low-iron glass, white terrazzo & slim aluminium",
-            detail: "Crisp, weightless, and spotless.",
-            reaction: "Pure glass-and-light mode. Keep the window cleaner on speed-dial.",
-            pole: "E",
-            weight: 2,
-            icon: "ethereal"
+            label: 'Crisp glass, pale stone & slim metal frames',
+            detail: 'Light, clean surfaces that bounce daylight around.',
+            reaction: 'Bright and weightless - keep the glass cleaner handy.',
+            pole: 'E',
+            weight: 2
           },
           {
-            label: "Stock brick, lime plaster & honed stone",
-            detail: "Warm, tactile, and grounded.",
-            reaction: "Proper craft. Guests will touch every wall.",
-            pole: "R",
-            weight: 1,
-            icon: "raw"
+            label: 'Reclaimed brick, lime plaster & warm oak',
+            detail: 'Honest, earthy finishes that age naturally.',
+            reaction: 'Warm and grounded - hard to dislike.',
+            pole: 'R',
+            weight: 1
           },
           {
-            label: "Translucent polycarbonate, tension cables & mesh",
-            detail: "Light-catching and airy.",
-            reaction: "Glowing lantern vibes. Cheap drama, high impact.",
-            pole: "E",
-            weight: 1,
-            icon: "ethereal"
+            label: 'Translucent panels, light timber & soft bounce light',
+            detail: 'Diffused glow and airy edges.',
+            reaction: 'Soft and luminous - pure daylight mood.',
+            pole: 'E',
+            weight: 1
           }
         ]
       },
       {
         id: 4,
-        axis: "RE",
-        axisName: "AXIS II // RAW vs. ETHEREAL",
-        format: "YES / NO",
-        scenario: "SHEET 04 // FRIDAY 4:55 PM QS EMAIL",
-        question: "The QS wants to value-engineer your sculptural cladding into beige render on Friday afternoon. Do you threaten to walk off?",
-        subtext: "Every UK architect's villain origin story.",
+        axis: 'RE',
+        axisName: 'AXIS II - RAW vs. ETHEREAL',
+        format: 'YES / NO',
+        scenario: 'SHEET 04 // FRIDAY VALUE ENGINEERING',
+        question: 'The QS asks to swap an expensive feature finish for a simpler, cheaper option on a Friday afternoon. Do you stick to raw, rugged honesty over sleek polish?',
+        subtext: 'Quick call before the weekend.',
         options: [
           {
-            label: "YES - Over my dead drawing board",
-            detail: "If it's not real mass, pour raw concrete instead.",
-            reaction: "Scorched-earth integrity. The QS just sighed deeply.",
-            pole: "R",
-            weight: 2,
-            icon: "yes"
+            label: 'YES - Go raw and rugged',
+            detail: 'Keep it honest, tough, and unmistakably built.',
+            reaction: 'Tough and direct - no frills needed.',
+            pole: 'R',
+            weight: 2
           },
           {
-            label: "NO - Pivot to a sleek, razor-sharp glass-and-metal skin",
-            detail: "Keep it crisp, repeatable, and budget-friendly.",
-            reaction: "Clean pivot. Sharp lines survive the value-engineering axe.",
-            pole: "E",
-            weight: 2,
-            icon: "no"
+            label: 'NO - Keep it sleek and refined',
+            detail: 'Clean lines and crisp finishes win the day.',
+            reaction: 'Sharp and tidy - straight back to the CAD lines.',
+            pole: 'E',
+            weight: 2
           }
         ]
       },
-
-      // --- AXIS 3: MONUMENTAL (M) vs CONTEXTUAL (C) ---
       {
         id: 5,
-        axis: "MC",
-        axisName: "AXIS III // MONUMENTAL vs. CONTEXTUAL",
-        format: "MULTIPLE CHOICE",
-        scenario: "SHEET 05 // CONSERVATION AREA INFILL",
-        question: "You're building a library beside cosy Georgian terraces. How does it sit?",
-        subtext: "Skyline statement vs. street harmony.",
+        axis: 'MC',
+        axisName: 'AXIS III - MONUMENTAL vs. CONTEXTUAL',
+        format: 'MULTIPLE CHOICE',
+        scenario: 'SHEET 05 // INFILL ON A BUSY STREET',
+        question: 'You are designing a public building between older terraced houses. How should it sit on the street?',
+        subtext: 'Pick your street-level stance.',
         options: [
           {
-            label: "A bold civic landmark that owns the skyline",
-            detail: "Public buildings should command attention.",
-            reaction: "Civic fireworks! The local society is already drafting a letter.",
-            pole: "M",
-            weight: 2,
-            icon: "monumental"
+            label: 'A standout landmark that anchors the whole block',
+            detail: 'Give the street a clear focal point.',
+            reaction: 'Confident move - nobody will miss it.',
+            pole: 'M',
+            weight: 2
           },
           {
-            label: "Low pavilions matching the street's rhythm and scale",
-            detail: "Respect roof pitches, trees, and pavement life.",
-            reaction: "Smooth operator. Even the Conservation Officer relaxes.",
-            pole: "C",
-            weight: 2,
-            icon: "contextual"
+            label: 'Match the neighbours scale, heights, and rhythm',
+            detail: 'Fit in smoothly so it feels like it belongs.',
+            reaction: 'Smooth operator - the planners will like that.',
+            pole: 'C',
+            weight: 2
           },
           {
-            label: "A sculptural volume lifted over an open square",
-            detail: "Drama above, lively public space below.",
-            reaction: "Best of both worlds - skyline shape, open ground floor.",
-            pole: "M",
-            weight: 1,
-            icon: "monumental"
+            label: 'A bold upper volume over an open public square',
+            detail: 'Statement above, welcoming space below.',
+            reaction: 'Big presence with room to breathe.',
+            pole: 'M',
+            weight: 1
           },
           {
-            label: "Half-sunken around a quiet courtyard garden",
-            detail: "Modest out front, calm oasis inside.",
-            reaction: "Stealth calm. Quiet on the street, generous within.",
-            pole: "C",
-            weight: 1,
-            icon: "contextual"
+            label: 'Low-key street front opening into a quiet courtyard',
+            detail: 'Modest from the pavement, generous inside.',
+            reaction: 'Quiet charm - a nice surprise round the corner.',
+            pole: 'C',
+            weight: 1
           }
         ]
       },
       {
         id: 6,
-        axis: "MC",
-        axisName: "AXIS III // MONUMENTAL vs. CONTEXTUAL",
-        format: "YES / NO",
-        scenario: "SHEET 06 // SKYLINE vs. COURTYARD",
-        question: "Would you rather design a 60-storey tower with a nickname than a beloved cluster of courtyard homes?",
-        subtext: "Big silhouette vs. doorstep life.",
+        axis: 'MC',
+        axisName: 'AXIS III - MONUMENTAL vs. CONTEXTUAL',
+        format: 'YES / NO',
+        scenario: 'SHEET 06 // SKYLINE vs. STREET CORNER',
+        question: 'Given the choice, would you rather design a tall, iconic tower than a cosy neighbourhood courtyard scheme?',
+        subtext: 'Big silhouette or close-up street life?',
         options: [
           {
-            label: "YES - Put me on the skyline",
-            detail: "Spot it from the approach flight path or bust.",
-            reaction: "Skyline ego locked in. Start practising your signature.",
-            pole: "M",
-            weight: 2,
-            icon: "yes"
+            label: 'YES - Give me the big skyline icon',
+            detail: 'Go tall and make a mark from afar.',
+            reaction: 'Eye on the skyline - start picking the nickname.',
+            pole: 'M',
+            weight: 2
           },
           {
-            label: "NO - Give me human-scale courtyards",
-            detail: "Good spaces are felt at eye level.",
-            reaction: "Human-scale heart. Doorsteps and daylight win.",
-            pole: "C",
-            weight: 2,
-            icon: "no"
+            label: 'NO - Give me the cosy courtyard scheme',
+            detail: 'Close-up human scale beats height every time.',
+            reaction: 'Street-level hero - right where people walk.',
+            pole: 'C',
+            weight: 2
           }
         ]
       },
-
-      // --- AXIS 4: HERITAGE (H) vs AVANT-GARDE (A) ---
       {
         id: 7,
-        axis: "HA",
-        axisName: "AXIS IV // HERITAGE vs. AVANT-GARDE",
-        format: "MULTIPLE CHOICE",
-        scenario: "SHEET 07 // MONDAY 9 AM DESK",
-        question: "What's actually on your studio desk at 9 am on Monday?",
-        subtext: "Old-school craft vs. bleeding-edge tools.",
+        axis: 'HA',
+        axisName: 'AXIS IV - HERITAGE vs. AVANT-GARDE',
+        format: 'MULTIPLE CHOICE',
+        scenario: 'SHEET 07 // STUDIO DESK ESSENTIALS',
+        question: 'What is always open on your desk when a new project kicks off?',
+        subtext: 'Your go-to reference set.',
         options: [
           {
-            label: "Balsa models, Soane books & ink trace",
-            detail: "Proportion and craft that never go stale.",
-            reaction: "Classic studio soul. Scalpel blades at the ready.",
-            pole: "H",
-            weight: 2,
-            icon: "heritage"
+            label: 'Old maps, historic buildings & traditional details',
+            detail: 'See what has worked for decades before changing it.',
+            reaction: 'Solid homework - history earns its keep here.',
+            pole: 'H',
+            weight: 2
           },
           {
-            label: "Grasshopper scripts, robotics & wind simulations",
-            detail: "Algorithms and experimental building tech.",
-            reaction: "Full cyber-studio. Fans spinning at max RPM.",
-            pole: "A",
-            weight: 2,
-            icon: "avant"
+            label: 'Parametric scripts, simulations & new tech',
+            detail: 'Test fresh geometry and new building methods.',
+            reaction: 'Straight into the experimental lab.',
+            pole: 'A',
+            weight: 2
           },
           {
-            label: "Historic maps, quarry samples & sun charts",
-            detail: "Local history and proven passive tricks.",
-            reaction: "Proper homework. You actually read the heritage brief.",
-            pole: "H",
-            weight: 1,
-            icon: "heritage"
+            label: 'Local stone, timber & climate notes',
+            detail: 'Ground the project in place and weather.',
+            reaction: 'Practical roots with local flavour.',
+            pole: 'H',
+            weight: 1
           },
           {
-            label: "VR headsets, bio-materials & AI massing tests",
-            detail: "Testing tomorrow's materials today.",
-            reaction: "Future lab energy. Clients love the VR goggles.",
-            pole: "A",
-            weight: 1,
-            icon: "avant"
+            label: '3D massing models & modular components',
+            detail: 'Iterate fast and test repeatable systems.',
+            reaction: 'Fast, iterative, and forward-looking.',
+            pole: 'A',
+            weight: 1
           }
         ]
       },
       {
         id: 8,
-        axis: "HA",
-        axisName: "AXIS IV // HERITAGE vs. AVANT-GARDE",
-        format: "YES / NO",
-        scenario: "SHEET 08 // NEW vs. OLD",
-        question: "Final call: should new architecture push bold experimental tech over traditional craft whenever possible?",
-        subtext: "Bold leap vs. proven endurance.",
+        axis: 'HA',
+        axisName: 'AXIS IV - HERITAGE vs. AVANT-GARDE',
+        format: 'YES / NO',
+        scenario: 'SHEET 08 // NEW WING ON A HISTORIC HALL',
+        question: 'Adding a new wing to a classic old hall: would you push a sharp, futuristic contrast over blending with the historic style?',
+        subtext: 'Final sheet - lock in your code.',
         options: [
           {
-            label: "YES - Push the boundaries now",
-            detail: "Every era should invent its own future.",
-            reaction: "Fearless challenger. Rules can catch up later.",
-            pole: "A",
-            weight: 2,
-            icon: "yes"
+            label: 'YES - Push a bold futuristic contrast',
+            detail: 'Let new and old stand out clearly.',
+            reaction: 'Sharp contrast - bound to spark debate.',
+            pole: 'A',
+            weight: 2
           },
           {
-            label: "NO - Back what lasts for centuries",
-            detail: "Proven craft ages gracefully and rarely leaks.",
-            reaction: "Timeless realist. Built to outlast trends.",
-            pole: "H",
-            weight: 2,
-            icon: "no"
+            label: 'NO - Keep it rooted in historic craft',
+            detail: 'Respect the existing character and proportions.',
+            reaction: 'Measured and respectful - clean finish.',
+            pole: 'H',
+            weight: 2
           }
         ]
       }
     ];
 
-    /**
-     * 3. APPLICATION STATE & SCORE TALLYING
-     */
-<!-- ... existing code ... -->
-          <div class="lg:col-span-7 rounded-md border border-[var(--border-color)] bg-[var(--subtle-bg)]/60 p-5 flex flex-col justify-between gap-4">
-            <div class="flex items-start justify-between gap-3">
-              <div class="space-y-1">
-                <div class="font-mono text-[10px] uppercase tracking-widest text-[var(--muted-color)]">STUDIO TYPOLOGY CREDENTIAL</div>
-                <div class="flex items-center gap-2.5">
-                  <span id="share-card-code" class="px-2.5 py-0.5 rounded font-mono text-sm font-bold bg-[#D94E1F] text-white dark:bg-[#38BDF8] dark:text-slate-950 tracking-widest">FRMH</span>
-                  <h4 id="share-card-title" class="font-display font-bold text-lg sm:text-xl">The Concrete Bond-Villain</h4>
-                </div>
-              </div>
-              <span class="font-mono text-[10px] px-2 py-0.5 rounded border border-[var(--border-color)] bg-[var(--card-bg)] text-[var(--muted-color)]">4-AXIS VERIFIED</span>
-            </div>
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let calculatedResult = null;
+    let selectedMatrixCode = 'FRMH';
+    let selectedModalCode = 'FRMH';
+    let excuseOffset = 0;
+    let sharePreviewVisible = true;
+    let toastTimer = null;
 
-            <p id="share-card-tagline" class="text-xs sm:text-sm italic text-[var(--muted-color)]">
-              "It's not a roof, Fiona - it's an existential concrete gesture."
-            </p>
+    // =========================================================================
+    // 4. DOM REFERENCES & SAFE INITIALISATION
+    // =========================================================================
+    const dom = {};
 
-            <!-- Compact 4-Axis Pills -->
-<!-- ... existing code ... -->
-        `THE ARCHITECTURAL MATRIX // 8-SHEET STUDIO AUDIT`,
-        `Diagnosis: ${archetype.title} [${code}]`,
-        `"${archetype.tagline}"`,
-        ``,
-        `Uniform & Fuel: ${archetype.materials}`,
-        `QS & Engineer Whisper: ${archetype.contractorQuote}`,
-        ``,
-        `4-Axis Breakdown:`,
-        axisLines,
-        ``,
-        `Take the 8-question studio test: ${shareUrl}`
+    function cacheDom() {
+      const ids = [
+        'view-landing', 'view-quiz', 'view-results',
+        'theme-label', 'quiz-sheet-code', 'quiz-axis-badge', 'quiz-format-badge',
+        'quiz-percent', 'quiz-progress-bar', 'quiz-context-tag', 'quiz-question-text',
+        'quiz-question-sub', 'quiz-options-container', 'quiz-reaction-banner',
+        'quiz-reaction-text', 'btn-prev-question', 'res-code-badge',
+        'res-emblem-container', 'res-roast-badge', 'res-roast-bar',
+        'res-4letter-pill', 'res-movement', 'res-title', 'res-tagline',
+        'res-manifesto', 'res-materials', 'res-strengths', 'res-weakness',
+        'res-excuse-text', 'res-spectrum-bars', 'share-card-code',
+        'share-card-title', 'share-card-roast', 'share-card-tagline',
+        'share-card-axes', 'share-card-url', 'share-card-plaintext',
+        'btn-toggle-share-preview', 'btn-copy-code-label', 'btn-copy-summary-label',
+        'results-matrix-grid', 'matrix-inspector-panel', 'directory-modal',
+        'modal-matrix-grid', 'modal-detail-box', 'toast-notification', 'toast-message'
+      ];
+      ids.forEach((id) => {
+        dom[id] = document.getElementById(id);
+      });
+    }
+
+    function showToast(msg) {
+      if (!dom['toast-notification'] || !dom['toast-message']) return;
+      dom['toast-message'].textContent = msg;
+      dom['toast-notification'].classList.remove('translate-y-20', 'opacity-0');
+      dom['toast-notification'].classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dom['toast-notification'].classList.remove('translate-y-0', 'opacity-100');
+        dom['toast-notification'].classList.add('translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & THEME
+    // =========================================================================
+    function navigateTo(viewName) {
+      ['landing', 'quiz', 'results'].forEach((name) => {
+        const el = dom[`view-${name}`];
+        if (el) {
+          el.classList.toggle('hidden', name !== viewName);
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      if (dom['theme-label']) {
+        dom['theme-label'].textContent = isDark ? 'Drafting' : 'Blueprint';
+      }
+      if (calculatedResult) {
+        renderEmblem(calculatedResult.code);
+      }
+    }
+
+    // =========================================================================
+    // 6. QUIZ ENGINE (8 QUESTIONS)
+    // =========================================================================
+    function startAssessment() {
+      currentQuestionIndex = 0;
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      excuseOffset = 0;
+      navigateTo('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQuestionIndex];
+      if (!q) return;
+
+      const total = QUESTIONS.length;
+      const pct = Math.round(((currentQuestionIndex + 1) / total) * 100);
+
+      dom['quiz-sheet-code'].textContent = `SHEET 0${currentQuestionIndex + 1} / 0${total}`;
+      dom['quiz-axis-badge'].textContent = q.axisName;
+      dom['quiz-format-badge'].textContent = q.format;
+      dom['quiz-percent'].textContent = `${String(pct).padStart(2, '0')}%`;
+      dom['quiz-progress-bar'].style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+
+      dom['quiz-context-tag'].textContent = q.scenario;
+      dom['quiz-question-text'].textContent = q.question;
+      dom['quiz-question-sub'].textContent = q.subtext;
+      dom['btn-prev-question'].disabled = currentQuestionIndex === 0;
+
+      const selectedAnswer = userAnswers[currentQuestionIndex];
+      if (selectedAnswer) {
+        dom['quiz-reaction-banner'].classList.remove('hidden');
+        dom['quiz-reaction-text'].textContent = selectedAnswer.reaction;
+      } else {
+        dom['quiz-reaction-banner'].classList.add('hidden');
+        dom['quiz-reaction-text'].textContent = '';
+      }
+
+      const container = dom['quiz-options-container'];
+      container.innerHTML = '';
+
+      if (q.format === 'YES / NO') {
+        container.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3.5';
+      } else {
+        container.className = 'space-y-3';
+      }
+
+      q.options.forEach((opt, idx) => {
+        const isPicked = selectedAnswer && selectedAnswer.pole === opt.pole && selectedAnswer.label === opt.label;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = [
+          'w-full text-left p-4 rounded-md border transition-all cursor-pointer flex items-start gap-3.5',
+          isPicked
+            ? 'border-[#D94E1F] dark:border-[#38BDF8] bg-[#D94E1F]/10 dark:bg-[#38BDF8]/15'
+            : 'border-[var(--border-color)] bg-[var(--subtle-bg)]/40 hover:border-[#D94E1F] dark:hover:border-[#38BDF8]'
+        ].join(' ');
+
+        const keyTag = q.format === 'YES / NO' ? (idx === 0 ? 'Y' : 'N') : String.fromCharCode(65 + idx);
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded border border-[var(--border-color)] bg-[var(--card-bg)] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${keyTag}</span>
+          <div class="space-y-0.5">
+            <div class="font-display font-bold text-sm sm:text-base">${opt.label}</div>
+            <div class="text-xs text-[var(--muted-color)]">${opt.detail}</div>
+          </div>
+        `;
+
+        btn.addEventListener('click', () => selectOption(opt));
+        container.appendChild(btn);
+      });
+    }
+
+    function selectOption(opt) {
+      userAnswers[currentQuestionIndex] = opt;
+      dom['quiz-reaction-banner'].classList.remove('hidden');
+      dom['quiz-reaction-text'].textContent = opt.reaction;
+
+      setTimeout(() => {
+        if (currentQuestionIndex < QUESTIONS.length - 1) {
+          currentQuestionIndex += 1;
+          renderQuestion();
+        } else {
+          calculateAndShowResults();
+        }
+      }, 360);
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex -= 1;
+        renderQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 7. SCORING, EMBLEM & RESULTS RENDERING
+    // =========================================================================
+    function calculateAndShowResults() {
+      const scores = { F: 0, U: 0, R: 0, E: 0, M: 0, C: 0, H: 0, A: 0 };
+
+      QUESTIONS.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans && Object.prototype.hasOwnProperty.call(scores, ans.pole)) {
+          scores[ans.pole] += ans.weight;
+        }
+      });
+
+      const axesConfig = [
+        { left: 'F', right: 'U', leftName: 'Form', rightName: 'Function', label: 'AXIS I - FORM vs. FUNCTION' },
+        { left: 'R', right: 'E', leftName: 'Raw', rightName: 'Ethereal', label: 'AXIS II - RAW vs. ETHEREAL' },
+        { left: 'M', right: 'C', leftName: 'Monumental', rightName: 'Contextual', label: 'AXIS III - MONUMENTAL vs. CONTEXTUAL' },
+        { left: 'H', right: 'A', leftName: 'Heritage', rightName: 'Avant-Garde', label: 'AXIS IV - HERITAGE vs. AVANT-GARDE' }
+      ];
+
+      let code = '';
+      const axesBreakdown = axesConfig.map((ax) => {
+        const lScore = scores[ax.left];
+        const rScore = scores[ax.right];
+        const total = Math.max(lScore + rScore, 1);
+        const winner = lScore >= rScore ? ax.left : ax.right;
+        code += winner;
+        const leftPct = Math.round((lScore / total) * 100);
+        const rightPct = 100 - leftPct;
+        return {
+          ...ax,
+          winner,
+          leftPct,
+          rightPct,
+          winPct: winner === ax.left ? leftPct : rightPct,
+          winName: winner === ax.left ? ax.leftName : ax.rightName
+        };
+      });
+
+      const archetype = ARCHETYPES[code] || ARCHETYPES.FRMH;
+      calculatedResult = { code, archetype, axes: axesBreakdown };
+      selectedMatrixCode = code;
+      selectedModalCode = code;
+      excuseOffset = 0;
+
+      renderResultsView();
+      navigateTo('results');
+    }
+
+    function getActiveExcuse() {
+      if (!calculatedResult) return '';
+      const list = calculatedResult.archetype.excuses || [];
+      if (!list.length) return '';
+      return list[excuseOffset % list.length];
+    }
+
+    function renderResultsView() {
+      if (!calculatedResult) return;
+      const { code, archetype, axes } = calculatedResult;
+
+      dom['res-code-badge'].textContent = code;
+      dom['res-4letter-pill'].textContent = code;
+      dom['res-movement'].textContent = archetype.movement;
+      dom['res-title'].textContent = archetype.title;
+      dom['res-tagline'].textContent = archetype.tagline;
+      dom['res-manifesto'].textContent = archetype.manifesto;
+      dom['res-materials'].textContent = archetype.materials;
+      dom['res-strengths'].textContent = archetype.strengths;
+      dom['res-weakness'].textContent = archetype.weakness;
+
+      const roast = archetype.roastScore || 75;
+      const roastLabel = roast >= 88 ? 'SCORCHED' : roast >= 75 ? 'SPICY' : 'TOASTY';
+      dom['res-roast-badge'].textContent = `${roast}% - ${roastLabel}`;
+      dom['res-roast-bar'].style.width = `${roast}%`;
+      dom['res-excuse-text'].textContent = getActiveExcuse();
+
+      renderEmblem(code);
+
+      dom['res-spectrum-bars'].innerHTML = axes.map((ax) => `
+        <div class="p-4 rounded-md border border-[var(--border-color)] bg-[var(--subtle-bg)]/40 space-y-2">
+          <div class="font-mono text-[11px] text-[var(--muted-color)]">${ax.label}</div>
+          <div class="flex justify-between font-mono text-xs font-bold">
+            <span>[${ax.left}] ${ax.leftName} ${ax.leftPct}%</span>
+            <span>${ax.rightPct}% ${ax.rightName} [${ax.right}]</span>
+          </div>
+          <div class="h-2.5 w-full rounded-sm bg-[var(--card-bg)] border border-[var(--border-color)] overflow-hidden flex">
+            <div class="h-full bg-[#D94E1F] dark:bg-[#38BDF8]" style="width: ${ax.leftPct}%;"></div>
+            <div class="h-full bg-zinc-400/50 dark:bg-slate-600/60" style="width: ${ax.rightPct}%;"></div>
+          </div>
+        </div>
+      `).join('');
+
+      updateShareCard();
+      renderMatrixGrid('results-matrix-grid', code, (clickedCode) => {
+        selectedMatrixCode = clickedCode;
+        renderMatrixGrid('results-matrix-grid', code, arguments.callee);
+        renderInspector('matrix-inspector-panel', clickedCode);
+      });
+      renderInspector('matrix-inspector-panel', selectedMatrixCode);
+    }
+
+    function renderEmblem(code) {
+      const container = dom['res-emblem-container'];
+      if (!container) return;
+      const isDark = document.documentElement.classList.contains('dark');
+      const stroke = isDark ? '#38BDF8' : '#D94E1F';
+      const subStroke = isDark ? '#94A3B8' : '#5E5C56';
+
+      const c0 = code[0] === 'F';
+      const c1 = code[1] === 'R';
+      const c2 = code[2] === 'M';
+      const c3 = code[3] === 'H';
+
+      container.innerHTML = `
+        <svg viewBox="0 0 160 160" class="w-full h-full" fill="none">
+          <rect x="16" y="16" width="128" height="128" rx="${c0 ? '2' : '16'}" stroke="${subStroke}" stroke-width="1.2" stroke-dasharray="${c1 ? 'none' : '4 3'}" />
+          ${c2
+            ? `<polygon points="80,26 134,80 80,134 26,80" stroke="${stroke}" stroke-width="2" />`
+            : `<circle cx="80" cy="80" r="36" stroke="${stroke}" stroke-width="2" />`
+          }
+          ${c3
+            ? `<line x1="36" y1="80" x2="124" y2="80" stroke="${stroke}" stroke-width="1.8" /><line x1="80" y1="36" x2="80" y2="124" stroke="${stroke}" stroke-width="1.8" />`
+            : `<polygon points="80,46 112,106 48,106" stroke="${stroke}" stroke-width="1.8" />`
+          }
+          <circle cx="80" cy="80" r="5" fill="${stroke}" />
+        </svg>
+      `;
+    }
+
+    function buildShareSummaryText() {
+      if (!calculatedResult) return '';
+      const { code, archetype, axes } = calculatedResult;
+      const lines = axes.map((a) => `- [${a.left}/${a.right}] ${a.winName} (${a.winPct}%)`).join('\n');
+      return [
+        'THE ARCHITECTURAL MATRIX - STUDIO RESULT',
+        `Type: ${archetype.title} [${code}]`,
+        `Roast: ${archetype.roastScore}%`,
+        `Excuse: ${getActiveExcuse()}`,
+        'Breakdown:',
+        lines,
+        `Play: ${window.location.href}`
       ].join('\n');
     }
 
-    function copyTextFallback(text) {
-<!-- ... existing code ... -->
+    function updateShareCard() {
+      if (!calculatedResult) return;
+      const { code, archetype, axes } = calculatedResult;
+      dom['share-card-code'].textContent = code;
+      dom['share-card-title'].textContent = archetype.title;
+      dom['share-card-roast'].textContent = `ROAST ${archetype.roastScore}%`;
+      dom['share-card-tagline'].textContent = archetype.tagline;
+      dom['share-card-url'].textContent = window.location.href;
+      dom['share-card-plaintext'].textContent = buildShareSummaryText();
+
+      dom['share-card-axes'].innerHTML = axes.map((ax) => `
+        <div class="p-2 rounded border border-[var(--border-color)] bg-[var(--card-bg)] text-center">
+          <div class="font-bold text-[#D94E1F] dark:text-[#38BDF8]">${ax.winner} (${ax.winPct}%)</div>
+          <div class="text-[10px] text-[var(--muted-color)] truncate">${ax.winName}</div>
+        </div>
+      `).join('');
+    }
+
+    function copyTextToClipboard(text, onSuccessMsg) {
+      if (!text) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => showToast(onSuccessMsg)).catch(() => fallbackCopy(text, onSuccessMsg));
+      } else {
+        fallbackCopy(text, onSuccessMsg);
+      }
+    }
+
+    function fallbackCopy(text, onSuccessMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(onSuccessMsg);
+      } catch (err) {
+        showToast('Select text manually to copy');
+      }
+    }
+
+    // =========================================================================
+    // 8. 4x4 MATRIX & DIRECTORY MODAL
+    // =========================================================================
+    const MATRIX_CODES = [
+      'FRMH', 'FRMA', 'FRCH', 'FRCA',
+      'FEMH', 'FEMA', 'FECH', 'FECA',
+      'URMH', 'URMA', 'URCH', 'URCA',
+      'UEMH', 'UEMA', 'UECH', 'UECA'
+    ];
+
+    function renderMatrixGrid(targetId, activeMatchCode, onSelectCallback) {
+      const grid = document.getElementById(targetId);
+      if (!grid) return;
+
+      grid.innerHTML = MATRIX_CODES.map((code) => {
+        const item = ARCHETYPES[code];
+        const isUserMatch = activeMatchCode && code === activeMatchCode;
+        return `
+          <button type="button" data-code="${code}" class="matrix-cell text-left p-3 rounded border transition-all cursor-pointer ${
+            isUserMatch
+              ? 'border-[#D94E1F] dark:border-[#38BDF8] bg-[#D94E1F]/10 dark:bg-[#38BDF8]/15 ring-1 ring-[#D94E1F] dark:ring-[#38BDF8]'
+              : 'border-[var(--border-color)] bg-[var(--card-bg)] hover:border-[#D94E1F] dark:hover:border-[#38BDF8]'
+          }">
+            <div class="flex items-center justify-between font-mono text-xs font-bold">
+              <span class="text-[#D94E1F] dark:text-[#38BDF8]">${code}</span>
+              ${isUserMatch ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#D94E1F] text-white dark:bg-[#38BDF8] dark:text-slate-950">YOU</span>' : `<span class="text-[10px] text-[var(--muted-color)]">${item.roastScore}%</span>`}
+            </div>
+            <div class="font-display font-bold text-xs sm:text-sm mt-1 leading-snug">${item.title}</div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.matrix-cell').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = btn.getAttribute('data-code');
+          if (picked && typeof onSelectCallback === 'function') {
+            onSelectCallback(picked);
+          }
+        });
+      });
+    }
+
+    function renderInspector(panelId, code) {
+      const panel = document.getElementById(panelId);
+      const item = ARCHETYPES[code] || ARCHETYPES.FRMH;
+      if (!panel) return;
+
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-[#D94E1F] text-white dark:bg-[#38BDF8] dark:text-slate-950">${item.code}</span>
+            <h4 class="font-display font-bold text-base sm:text-lg">${item.title}</h4>
+          </div>
+          <span class="font-mono text-xs text-[var(--muted-color)]">${item.movement}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-color)] leading-relaxed">${item.manifesto}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs pt-1">
+          <div class="p-2.5 rounded border border-[var(--border-color)] bg-[var(--card-bg)]"><strong>Uniform &amp; Brew:</strong> ${item.materials}</div>
+          <div class="p-2.5 rounded border border-[var(--border-color)] bg-[var(--card-bg)]"><strong>Studio Flex:</strong> ${item.strengths}</div>
+          <div class="p-2.5 rounded border border-[var(--border-color)] bg-[var(--card-bg)]"><strong>Blindspot:</strong> ${item.weakness}</div>
+        </div>
+      `;
+    }
+
+    function openDirectoryModal() {
+      if (!dom['directory-modal']) return;
+      dom['directory-modal'].classList.remove('hidden');
+      renderMatrixGrid('modal-matrix-grid', calculatedResult ? calculatedResult.code : null, (code) => {
+        selectedModalCode = code;
+        renderInspector('modal-detail-box', code);
+      });
+      renderInspector('modal-detail-box', selectedModalCode);
+    }
+
+    function closeDirectoryModal() {
+      if (!dom['directory-modal']) return;
+      dom['directory-modal'].classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 9. WIRE ALL EVENTS ON DOM READY
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      cacheDom();
+
+      dom['btn-brand-home']?.addEventListener('click', () => navigateTo('landing'));
+      dom['btn-open-matrix']?.addEventListener('click', openDirectoryModal);
+      dom['btn-browse-16']?.addEventListener('click', openDirectoryModal);
+      dom['btn-close-matrix']?.addEventListener('click', closeDirectoryModal);
+      dom['btn-theme-toggle']?.addEventListener('click', toggleTheme);
+      dom['btn-start-quiz']?.addEventListener('click', startAssessment);
+      dom['btn-retake-quiz']?.addEventListener('click', startAssessment);
+      dom['btn-abort-quiz']?.addEventListener('click', () => navigateTo('landing'));
+      dom['btn-prev-question']?.addEventListener('click', prevQuestion);
+
+      dom['btn-new-excuse']?.addEventListener('click', () => {
+        if (!calculatedResult) return;
+        excuseOffset += 1;
+        dom['res-excuse-text'].textContent = getActiveExcuse();
+        updateShareCard();
+      });
+
+      const handleSummaryCopy = () => {
+        if (!calculatedResult) return;
+        copyTextToClipboard(buildShareSummaryText(), 'Result summary copied!');
+        if (dom['btn-copy-summary-label']) {
+          const orig = dom['btn-copy-summary-label'].textContent;
+          dom['btn-copy-summary-label'].textContent = 'Copied!';
+          setTimeout(() => {
+            dom['btn-copy-summary-label'].textContent = orig;
+          }, 1800);
+        }
+      };
+
+      dom['btn-copy-summary']?.addEventListener('click', handleSummaryCopy);
+      dom['btn-top-copy']?.addEventListener('click', handleSummaryCopy);
+
+      dom['btn-copy-code']?.addEventListener('click', () => {
+        if (!calculatedResult) return;
+        copyTextToClipboard(calculatedResult.code, `Copied code ${calculatedResult.code}!`);
+        if (dom['btn-copy-code-label']) {
+          const orig = dom['btn-copy-code-label'].textContent;
+          dom['btn-copy-code-label'].textContent = `Copied ${calculatedResult.code}!`;
+          setTimeout(() => {
+            dom['btn-copy-code-label'].textContent = orig;
+          }, 1800);
+        }
+      });
+
+      dom['btn-toggle-share-preview']?.addEventListener('click', () => {
+        sharePreviewVisible = !sharePreviewVisible;
+        dom['share-card-plaintext'].classList.toggle('hidden', !sharePreviewVisible);
+        dom['btn-toggle-share-preview'].textContent = sharePreviewVisible ? 'Hide Text' : 'Show Text';
+      });
+
+      dom['directory-modal']?.addEventListener('click', (e) => {
+        if (e.target === dom['directory-modal']) {
+          closeDirectoryModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && dom['directory-modal'] && !dom['directory-modal'].classList.contains('hidden')) {
+          closeDirectoryModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
